@@ -153,6 +153,92 @@ details.fnotes[open] summary span::after{content:'收合 －'}
 .weather b{color:var(--y);font-size:17px}
 .weather p{margin:0;font-size:14px;line-height:1.8}
 footer{padding:28px 20px 40px;text-align:center;font-size:12px;color:#6A6A6A}
+.d-only{display:none}
+.two{display:flex;flex-direction:column;gap:18px}
+@media (min-width:1000px){
+  .d-only{display:block}
+  .m-only{display:none!important}
+  body{background:var(--bg);overflow-x:hidden}
+  .page{max-width:none;background:var(--bg)}
+  .dw{max-width:1200px;margin:0 auto;padding:0 48px}
+  #main{display:block}
+  /* nav */
+  .dnav{position:absolute;top:0;left:0;right:0;z-index:5}
+  .dnav .dw{display:flex;align-items:center;justify-content:space-between;height:88px}
+  .dnav img{height:44px;display:block}
+  .dnav .mid{font-size:13px;font-weight:800;color:#fff;letter-spacing:.12em;opacity:.85}
+  .dnav a{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:4px;background:var(--y);color:var(--k);font-weight:900;font-size:15px;text-decoration:none}
+  /* hero */
+  .hero{height:auto;min-height:720px;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero img.bg{object-position:60% 62%;transform:none}
+  .hero .shade{background:linear-gradient(90deg,rgba(14,14,14,.94) 0%,rgba(14,14,14,.78) 34%,rgba(14,14,14,.2) 62%,rgba(14,14,14,0) 80%),linear-gradient(180deg,rgba(14,14,14,.55) 0%,rgba(14,14,14,0) 22%,rgba(14,14,14,0) 60%,rgba(14,14,14,.9) 100%)}
+  .hero .top,.hero .title,.hero .bottom{display:none}
+  .dhero{position:relative;z-index:2;padding:200px 0 0}
+  .dhero .eb{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--y)}
+  .dhero .eb i{display:block;width:40px;height:2px;background:var(--y)}
+  .dhero h1{margin:22px 0 0;font-family:'Noto Serif TC',serif;font-weight:900;font-size:88px;line-height:1.08;letter-spacing:.01em;color:#fff}
+  .dhero p{margin:26px 0 0;max-width:540px;font-size:18px;line-height:1.85;color:#D8D8D8}
+  .dhero .cta{display:flex;align-items:center;gap:20px;margin-top:34px}
+  .dhero .cta a{display:inline-flex;align-items:center;justify-content:center;height:58px;padding:0 40px;border-radius:4px;background:var(--y);color:var(--k);font-size:17px;font-weight:900;text-decoration:none}
+  .dhero .cta span{font-size:14px;color:#BDBDBD}
+  .facts{position:relative;z-index:2;margin-top:72px;border-top:1px solid rgba(255,255,255,.16)}
+  .facts .dw{display:grid;grid-template-columns:repeat(4,1fr)}
+  .facts .it{padding:26px 0 32px;border-left:1px solid rgba(255,255,255,.16);padding-left:28px}
+  .facts .it:first-child{border-left:0;padding-left:0}
+  .facts small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:#9A9A9A}
+  .facts b{display:block;margin-top:8px;font-size:20px;font-weight:700;color:#fff}
+  .facts em{font-style:normal;font-size:14px;color:#BDBDBD;margin-left:6px;font-weight:400}
+  .facts a{color:var(--y);font-size:13px;font-weight:700}
+  /* trains */
+  .trains{display:none}
+  .dtrains{background:var(--k);color:#fff;padding:96px 0 104px}
+  .sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+  .sechead .k{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--y)}
+  .sechead h2{margin:12px 0 0;font-family:'Noto Serif TC',serif;font-size:44px;font-weight:900;line-height:1.2}
+  .sechead p{margin:0;font-size:16px;line-height:1.8;color:#A8A8A8;max-width:380px;text-align:right}
+  .cars{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .car{position:relative;background:#1B1B1B;border:1px solid #2C2C2C;border-radius:10px;padding:26px 26px 24px;overflow:hidden}
+  .car:before{content:'';position:absolute;left:0;top:0;right:0;height:4px;background:var(--y)}
+  .car .no{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;letter-spacing:.12em;color:#8E8E8E}
+  .car .no b{font-size:15px;color:var(--y)}
+  .car .pace{margin-top:26px;font-size:64px;font-weight:800;line-height:1;color:var(--y);letter-spacing:-.01em}
+  .car .unit{margin-top:10px;font-size:14px;color:#9A9A9A}
+  .route{margin-top:28px;background:#1B1B1B;border:1px solid #2C2C2C;border-radius:10px;padding:30px 36px 28px;display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center}
+  .route h3{margin:0;font-size:20px;font-weight:900}
+  .route p{margin:8px 0 0;font-size:14px;line-height:1.75;color:#A8A8A8}
+  .route .line .bar{left:10%;right:10%;top:15px}
+  .route .dot{width:24px;height:24px;border-radius:12px}
+  .route .km{font-size:22px}
+  .route .lap{font-size:12px}
+  /* body columns */
+  .dbody{padding:96px 0 112px}
+  .dbody .dw{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:64px;align-items:start}
+  .dleft{display:flex;flex-direction:column;gap:72px}
+  .photos{padding:0;display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+  .photos h2{display:none}
+  .photos img{aspect-ratio:auto;height:340px;border-radius:10px}
+  .flow ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--k)}
+  .flow li{padding:20px 16px 0 0}
+  .flow li b{display:block;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:#8A6F00}
+  .flow li span{display:block;margin-top:10px;font-size:16px;font-weight:700;line-height:1.5}
+  .flow .sechead h2,.coach .sechead h2{color:var(--k);font-size:36px}
+  .flow .sechead .k,.coach .sechead .k{color:#8A6F00}
+  .coach{margin-bottom:-44px}
+  .gift-d{display:flex;justify-content:space-between;align-items:center;gap:24px;background:#FFF3B0;border-radius:10px;padding:26px 30px}
+  .gift-d small{font-size:12px;font-weight:800;letter-spacing:.14em;color:#6B5600}
+  .gift-d b{display:block;margin-top:6px;font-size:20px;font-weight:900}
+  .gift-d span{font-size:14px;color:#5A4A00}
+  .info-sec{display:none}
+  .notes-sec{padding:0!important}
+  #signup{padding:0!important;position:sticky;top:24px}
+  .ticket .th{padding:20px 26px}
+  form{padding:24px 26px 28px;gap:20px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .two .f input{height:48px;box-sizing:border-box}
+  .two .f label{display:block;height:22px;line-height:22px}
+  #done{max-width:640px;margin:0 auto;padding:80px 0}
+  footer{border-top:1px solid #DDD9CF}
+}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 </style>
@@ -161,6 +247,11 @@ html{scroll-behavior:smooth}
 <div class="page">
 
 <main id="main">
+  <nav class="dnav d-only"><div class="dw">
+    <img src="nid-runclub.png" alt="NID RUN CLUB">
+    <div class="mid mono">FAMILY DAY ｜ 2027.01.02 SAT</div>
+    <a href="#signup">立即報名</a>
+  </div></nav>
   <section class="hero">
     <img class="bg" src="run.jpg" alt="NID 教練帶學員在林蔭道上跑步">
     <div class="shade"></div>
@@ -177,6 +268,18 @@ html{scroll-behavior:smooth}
       <a class="btn" href="#signup">立即報名</a>
       <div class="small-c">NID 學員、非學員都歡迎，也可以揪朋友</div>
     </div>
+    <div class="dhero d-only"><div class="dw">
+      <div class="eb mono"><i></i>NID RUN CLUB · 配速列車</div>
+      <h1>備戰高雄馬<br>最後一次長距離</h1>
+      <p>跟著 NID 教練，用比賽配速跑一次。四班配速列車，10K 到 17.5K，自己決定在哪一站下車。</p>
+      <div class="cta"><a href="#signup">立即報名</a><span>NID 學員、非學員都歡迎，也可以揪朋友</span></div>
+    </div></div>
+    <div class="facts d-only"><div class="dw">
+      <div class="it"><small class="mono">DATE</small><b>1/2<em>星期六</em></b></div>
+      <div class="it"><small class="mono">TIME</small><b>7:00 起跑<em>6:45 集合</em></b></div>
+      <div class="it"><small class="mono">PLACE</small><b>美術館湖畔廣場</b><a href="https://maps.app.goo.gl/ZWik5vRaYNUDvzFm7" target="_blank" rel="noopener">開啟 Google 地圖</a></div>
+      <div class="it"><small class="mono">FEE</small><b>免費參加</b></div>
+    </div></div>
   </section>
 
   <section class="trains">
@@ -206,13 +309,51 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
+  <section class="dtrains d-only"><div class="dw">
+    <div class="sechead">
+      <div><div class="k mono">PACE TRAINS</div><h2>四班配速列車</h2></div>
+      <p>選一班最接近你比賽配速的車，配速員帶你穩穩跑完每一公里。</p>
+    </div>
+    <div class="cars mono">
+      <div class="car"><div class="no">CAR<b>A 組</b></div><div class="pace">5:00</div><div class="unit">每公里</div></div>
+      <div class="car"><div class="no">CAR<b>B 組</b></div><div class="pace">5:30</div><div class="unit">每公里</div></div>
+      <div class="car"><div class="no">CAR<b>C 組</b></div><div class="pace">6:00</div><div class="unit">每公里</div></div>
+      <div class="car"><div class="no">CAR<b>D 組</b></div><div class="pace">6:30</div><div class="unit">每公里</div></div>
+    </div>
+    <div class="route">
+      <div><h3>停靠站</h3><p>一圈 2.5K，每圈都可以自行下車。半馬選手建議 10K，全馬選手可以跑到 17.5K。</p></div>
+      <div class="line">
+        <div class="bar"></div>
+        <div class="pts mono">
+          <div class="pt"><div class="dot"></div><div class="km">10K</div><div class="lap">4 圈</div></div>
+          <div class="pt"><div class="dot"></div><div class="km">12.5K</div><div class="lap">5 圈</div></div>
+          <div class="pt"><div class="dot"></div><div class="km">15K</div><div class="lap">6 圈</div></div>
+          <div class="pt"><div class="dot on"></div><div class="km" style="color:var(--y)">17.5K</div><div class="lap">7 圈</div></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="dbody"><div class="dw"><div class="dleft">
+  <div class="coach d-only"><div class="sechead"><div><div class="k mono">WITH NID COACHES</div><h2>跟著 NID 教練一起跑</h2></div></div></div>
   <section class="photos">
     <h2 class="serif">跟著 NID 教練一起跑</h2>
     <img src="coach.jpg" alt="NID 教練向學員講解" loading="lazy">
     <img src="warmup.jpg" alt="教練帶學員做動態暖身" loading="lazy">
   </section>
+  <div class="flow d-only">
+    <div class="sechead"><div><div class="k mono">SCHEDULE</div><h2>當天流程</h2></div></div>
+    <ol>
+      <li><b>01</b><span>集合確認人數</span></li>
+      <li><b>02</b><span>動態熱身</span></li>
+      <li><b>03</b><span>教練叮嚀</span></li>
+      <li><b>04</b><span>開始跑步</span></li>
+      <li><b>05</b><span>收操</span></li>
+    </ol>
+  </div>
+  <div class="gift-d d-only"><div><small class="mono">GIFT</small><b>《賽前最後一週溫馨叮嚀》PDF</b></div><span>參加就送</span></div>
 
-  <section style="padding:32px 20px 24px">
+  <section class="info-sec" style="padding:32px 20px 24px">
     <div class="card info">
       <div class="t">活動資訊</div>
       <div class="kv"><div class="k">日期</div><div class="v">2027/1/2（星期六）</div></div>
@@ -224,7 +365,7 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <section style="padding:0 20px 32px">
+  <section class="notes-sec" style="padding:0 20px 32px">
     <details class="notes">
       <summary><b>活動注意事項與免責聲明</b><span></span></summary>
       <div class="notes-body">
@@ -242,6 +383,7 @@ html{scroll-behavior:smooth}
     </details>
   </section>
 
+  </div>
   <section id="signup" style="padding:0 16px 48px">
     <div class="ticket">
       <div class="th"><b class="serif">報名表</b><span class="mono" style="font-weight:800;font-size:13px">1/2 美術館</span></div>
@@ -249,10 +391,10 @@ html{scroll-behavior:smooth}
       <div class="cut"></div>
       <form id="form" novalidate>
         <div style="font-size:13px;color:#BDBDBD">所有欄位皆為必填 <span class="req">*</span></div>
-        <div class="f" data-f="name"><label for="name">姓名 <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
-        <div class="f" data-f="birthday"><label for="birthday">出生年月日 <span class="req">*</span></label><input id="birthday" name="birthday" type="date" autocomplete="bday" required></div>
-        <div class="f" data-f="phone"><label for="phone">電話 <span class="req">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
-        <div class="f" data-f="email"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+        <div class="two"><div class="f" data-f="name"><label for="name">姓名 <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="f" data-f="birthday"><label for="birthday">出生年月日 <span class="req">*</span></label><input id="birthday" name="birthday" type="date" autocomplete="bday" required></div></div>
+        <div class="two"><div class="f" data-f="phone"><label for="phone">電話 <span class="req">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="f" data-f="email"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></div></div>
 
         <fieldset class="f" data-f="frequency"><legend>你平常參加跑步的頻率是？ <span class="req">*</span></legend>
           <div class="opts c2">
@@ -327,6 +469,7 @@ html{scroll-behavior:smooth}
       </form>
     </div>
   </section>
+  </div></div>
 </main>
 
 <div id="done" aria-live="polite">

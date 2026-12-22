@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>備戰高雄馬 配速列車｜NID RUN CLUB Family Day</title>
+<meta name="description" content="1/2（六）早上 7:00 美術館湖畔廣場，NID 配速列車 5:00–6:30，10K 到 17.5K，免費參加。">
+<meta property="og:title" content="備戰高雄馬 最後一次長距離｜NID 配速列車">
+<meta property="og:description" content="1/2（六）7:00 美術館湖畔廣場｜四班配速列車 5:00–6:30｜10K–17.5K｜免費參加">
+<meta property="og:image" content="https://pace.2027nidrunclub.com/run.jpg">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFDC00;--k:#111111;--bg:#F2F0EA;--line:#ECEAE3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#1A1A1A;color:var(--k);font-family:'Noto Sans TC',system-ui,-apple-system,sans-serif}
+.page{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.serif{font-family:'Noto Serif TC',serif}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+
+.hero{position:relative;height:640px;overflow:hidden;background:var(--k);color:#fff}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:33% 100%;transform:scale(1.35);transform-origin:33% 100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(17,17,17,.85) 0%,rgba(17,17,17,.55) 28%,rgba(17,17,17,0) 45%,rgba(17,17,17,0) 66%,rgba(17,17,17,.8) 82%,#111 100%)}
+.hero .top{position:absolute;left:0;right:0;top:0;z-index:2;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.hero .top img{height:40px;width:auto;display:block}
+.tag{font-size:12px;font-weight:800;background:var(--y);color:var(--k);padding:4px 10px;border-radius:3px}
+.hero .title{position:absolute;left:0;right:0;top:84px;z-index:2;padding:0 20px;display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:13px;font-weight:800;color:var(--y);letter-spacing:.08em}
+.hero h1{margin:0;font-weight:900;font-size:44px;line-height:1.2;text-shadow:0 1px 21px #111}
+.hero .bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 28px;display:flex;flex-direction:column;gap:14px}
+.hero .sub{font-size:15px;line-height:1.8;color:#E2E2E2;text-shadow:0 1px 12px #111;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:6px;background:var(--y);color:var(--k);font-size:17px;font-weight:900;text-decoration:none;border:0;width:100%;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:wait}
+.small-c{font-size:13px;color:#CFCFCF;text-align:center}
+
+.trains{background:var(--k);color:#fff;padding:36px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.trains .head{padding:0 4px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+h2{margin:0;font-weight:900;font-size:26px;line-height:1.35}
+.muted{font-size:14px;color:#BDBDBD}
+.board{background:#1A1A1A;border:1px solid #2E2E2E;border-radius:8px;overflow:hidden}
+.board .r{display:grid;grid-template-columns:72px 1fr;align-items:center;padding:14px 16px;border-bottom:1px solid #2E2E2E}
+.board .r:last-child{border-bottom:0}
+.board .h{padding:10px 16px;font-size:12px;color:#8E8E8E}
+.board .g{font-weight:800;font-size:20px;color:var(--y)}
+.board .p{font-weight:800;font-size:30px;color:var(--y)}
+.stops{border:1px solid #2E2E2E;border-radius:8px;padding:18px 14px 16px;display:flex;flex-direction:column;gap:14px}
+.line{position:relative;padding-top:4px}
+.line .bar{position:absolute;left:12%;right:12%;top:13px;height:3px;background:var(--y)}
+.line .pts{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.pt{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dot{width:20px;height:20px;border-radius:10px;background:var(--k);border:3px solid var(--y)}
+.dot.on{background:var(--y)}
+.km{font-weight:800;font-size:18px}
+.lap{font-size:11px;color:#9A9A9A}
+
+.photos{padding:40px 20px 8px;display:flex;flex-direction:column;gap:16px}
+.photos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:block}
+
+.card{background:#fff;border-radius:10px}
+.info{padding:22px 20px;display:flex;flex-direction:column}
+.info .t{font-size:18px;font-weight:900;margin-bottom:8px}
+.kv{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv:last-of-type{border-bottom:0}
+.kv .k{flex:0 0 48px;font-size:14px;color:#6A6A6A}
+.kv .v{font-size:15px;font-weight:700;line-height:1.7}
+.kv .v a{font-size:14px;color:#6B5600;display:inline-block;margin-top:2px}
+.gift{margin-top:8px;background:#FFF6C2;border-radius:8px;padding:14px 16px}
+.gift .a{font-size:13px;font-weight:700;color:#6B5600}
+.gift .b{font-size:15px;font-weight:700;line-height:1.6}
+
+details.notes{background:#fff;border-radius:10px;overflow:hidden}
+details.notes summary{list-style:none;cursor:pointer;min-height:60px;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary b{font-size:17px;font-weight:900}
+details.notes summary span{font-size:14px;font-weight:700;color:#6B5600}
+details.notes summary span::after{content:'展開 ＋'}
+details.notes[open] summary span::after{content:'收合 －'}
+.notes-body{padding:0 20px 22px;display:flex;flex-direction:column;gap:14px}
+.notes-body p{margin:0;font-size:14px;line-height:1.8}
+.notes-body h3{margin:0;font-size:15px;font-weight:700;padding-top:14px;border-top:1px solid var(--line)}
+.notes-body .legal{font-size:13px;line-height:1.85;color:#3A3A3A}
+
+.ticket{background:var(--k);color:#fff;border-radius:12px;overflow:hidden}
+.ticket .th{background:var(--y);color:var(--k);padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.ticket .th b{font-size:22px;font-weight:900}
+.ticket .logo{display:flex;justify-content:center;padding:18px 0 2px}
+.ticket .logo img{width:44px;height:44px}
+.cut{border-top:2px dashed #555;margin:14px 12px 0}
+form{padding:20px;display:flex;flex-direction:column;gap:18px}
+.f{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.f > label,.f > legend{font-size:14px;color:#D0D0D0;padding:0}
+.req{color:var(--y)}
+input[type=text],input[type=tel],input[type=email],input[type=date]{height:48px;padding:0 14px;font-size:16px;border:1px solid #444;border-radius:6px;background:#1C1C1C;color:#fff;font-family:inherit;width:100%;color-scheme:dark;-webkit-appearance:none;appearance:none}
+input:focus{border-color:var(--y);outline:none}
+.opts{display:grid;gap:8px}
+.opts.c2{grid-template-columns:repeat(2,1fr)}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c4{grid-template-columns:repeat(4,1fr);gap:6px}
+.opts.c1{grid-template-columns:1fr}
+.opts.wrap{display:flex;flex-wrap:wrap}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #444;color:#fff;font-size:14px;text-align:center;line-height:1.4}
+.opts.wrap .opt span{border-radius:999px;min-height:40px;padding:0 14px}
+.opt input:checked + span{border:2px solid var(--y);color:var(--y);font-weight:700}
+.opt input:focus-visible + span{outline:3px solid var(--y);outline-offset:2px}
+.opt.grp span{flex-direction:column;min-height:58px;padding:0;font-family:'JetBrains Mono',monospace}
+.opt.grp small{font-size:11px;color:#9A9A9A}
+.opt.grp strong{font-size:16px;font-weight:800}
+.opt.grp input:checked + span{background:var(--y);color:var(--k)}
+.opt.grp input:checked + span small{color:var(--k)}
+details.fnotes summary{list-style:none;cursor:pointer;min-height:48px;padding:0 14px;border:1px solid #444;border-radius:6px;background:#1C1C1C;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+details.fnotes summary::-webkit-details-marker{display:none}
+details.fnotes summary span{color:var(--y);font-weight:700}
+details.fnotes summary span::after{content:'展開 ＋'}
+details.fnotes[open] summary span::after{content:'收合 －'}
+.fnotes-body{margin-top:8px;padding:14px;border:1px solid #444;border-radius:6px;background:#1C1C1C;display:flex;flex-direction:column;gap:10px}
+.fnotes-body p{margin:0;font-size:13px;line-height:1.8;color:#E2E2E2}
+.fnotes-body p b{color:var(--y)}
+.fnotes-body .legal{font-size:12px;color:#BDBDBD}
+.agree{display:flex;gap:12px;align-items:center;min-height:48px;padding:0 14px;border:2px solid var(--y);border-radius:6px;cursor:pointer}
+.agree input{width:20px;height:20px;margin:0;accent-color:var(--y)}
+.agree span{font-size:15px;font-weight:700}
+.err{font-size:14px;color:#FF8A80;line-height:1.6;min-height:0}
+.f.bad > label,.f.bad > legend{color:#FF8A80}
+.f.bad input[type=text],.f.bad input[type=tel],.f.bad input[type=email],.f.bad input[type=date]{border-color:#FF8A80}
+
+/* success */
+#done{display:none}
+.ok-hero{background:var(--k);color:#fff;padding:40px 24px 36px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.ok-hero img{height:34px;width:auto}
+.ok-hero h1{margin:0;font-weight:900;font-size:30px;line-height:1.3}
+.ok-hero p{margin:0;font-size:15px;line-height:1.8;color:#D0D0D0}
+.ok-group{background:var(--y);border-left:6px solid var(--k);border-radius:8px;padding:14px 16px}
+.ok-group small{font-size:12px;font-weight:700}
+.ok-group div{font-weight:800;font-size:22px}
+.linebox{border:2px solid var(--k);padding:20px;display:flex;flex-direction:column;gap:12px}
+.linebox .a{font-size:13px;font-weight:700;color:#6B5600}
+.linebox .b{font-size:18px;font-weight:900}
+.linebox .c{font-size:14px;line-height:1.8;color:#3A3A3A}
+.linebtn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:6px;background:#06C755;color:#fff;font-size:16px;font-weight:900;text-decoration:none}
+.pad{padding:20px 16px 0}
+.ok-notes{padding:20px;display:flex;flex-direction:column;gap:12px}
+.ok-notes p{margin:0;font-size:14px;line-height:1.8}
+.weather{background:var(--k);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.weather b{color:var(--y);font-size:17px}
+.weather p{margin:0;font-size:14px;line-height:1.8}
+footer{padding:28px 20px 40px;text-align:center;font-size:12px;color:#6A6A6A}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<div class="page">
+
+<main id="main">
+  <section class="hero">
+    <img class="bg" src="run.jpg" alt="NID 教練帶學員在林蔭道上跑步">
+    <div class="shade"></div>
+    <div class="top">
+      <img src="nid-runclub.png" alt="NID RUN CLUB">
+      <div class="tag mono">FAMILY DAY</div>
+    </div>
+    <div class="title">
+      <div class="eyebrow mono">1/2（六）美術館｜配速列車</div>
+      <h1 class="serif">備戰高雄馬<br>最後一次長距離</h1>
+    </div>
+    <div class="bottom">
+      <div class="sub">四班配速列車，10K 到 17.5K，免費參加</div>
+      <a class="btn" href="#signup">立即報名</a>
+      <div class="small-c">NID 學員、非學員都歡迎，也可以揪朋友</div>
+    </div>
+  </section>
+
+  <section class="trains">
+    <div class="head">
+      <div class="row"><h2 class="serif">配速列車</h2><div class="mono" style="font-size:12px;color:#9A9A9A">PACE TRAINS</div></div>
+      <div class="muted">選一班最接近你比賽配速的車</div>
+    </div>
+    <div class="board mono">
+      <div class="r h"><div>組別</div><div>配速（每公里）</div></div>
+      <div class="r"><div class="g">A 組</div><div class="p">5:00</div></div>
+      <div class="r"><div class="g">B 組</div><div class="p">5:30</div></div>
+      <div class="r"><div class="g">C 組</div><div class="p">6:00</div></div>
+      <div class="r"><div class="g">D 組</div><div class="p">6:30</div></div>
+    </div>
+    <div class="stops">
+      <div class="row"><div style="font-size:15px;font-weight:700">距離</div><div style="font-size:12px;color:#9A9A9A">一圈 2.5K，每圈都可以自行下車</div></div>
+      <div class="line">
+        <div class="bar"></div>
+        <div class="pts mono">
+          <div class="pt"><div class="dot"></div><div class="km">10K</div><div class="lap">4 圈</div></div>
+          <div class="pt"><div class="dot"></div><div class="km">12.5K</div><div class="lap">5 圈</div></div>
+          <div class="pt"><div class="dot"></div><div class="km">15K</div><div class="lap">6 圈</div></div>
+          <div class="pt"><div class="dot on"></div><div class="km" style="color:var(--y)">17.5K</div><div class="lap">7 圈</div></div>
+        </div>
+      </div>
+      <div style="font-size:13px;line-height:1.7;color:#BDBDBD">半馬選手建議跑 10K，全馬選手可以跑到 17.5K</div>
+    </div>
+  </section>
+
+  <section class="photos">
+    <h2 class="serif">跟著 NID 教練一起跑</h2>
+    <img src="coach.jpg" alt="NID 教練向學員講解" loading="lazy">
+    <img src="warmup.jpg" alt="教練帶學員做動態暖身" loading="lazy">
+  </section>
+
+  <section style="padding:32px 20px 24px">
+    <div class="card info">
+      <div class="t">活動資訊</div>
+      <div class="kv"><div class="k">日期</div><div class="v">2027/1/2（星期六）</div></div>
+      <div class="kv"><div class="k">時間</div><div class="v">7:00 AM 起跑（6:45 開始集合）</div></div>
+      <div class="kv"><div class="k">地點</div><div class="v">美術館湖畔廣場集合<br><a href="https://maps.app.goo.gl/ZWik5vRaYNUDvzFm7" target="_blank" rel="noopener">開啟 Google 地圖</a></div></div>
+      <div class="kv"><div class="k">費用</div><div class="v">免費參加</div></div>
+      <div class="kv"><div class="k">流程</div><div class="v" style="font-weight:400">集合確認人數 → 動態熱身 → 教練叮嚀 → 開始跑步 → 收操</div></div>
+      <div class="gift"><div class="a">參加就送</div><div class="b">《賽前最後一週溫馨叮嚀》PDF</div></div>
+    </div>
+  </section>
+
+  <section style="padding:0 20px 32px">
+    <details class="notes">
+      <summary><b>活動注意事項與免責聲明</b><span></span></summary>
+      <div class="notes-body">
+        <p><b>安全第一｜</b>請注意自行車與其他行人安全，活動不包含保險，請務必自行留意安全並評估自身風險。</p>
+        <p><b>量力而為｜</b>活動過程請依個人體能量力參加，若有不適請立刻告知教練。</p>
+        <p><b>跑前補能量｜</b>請務必吃早餐，不可空腹參加。</p>
+        <p><b>建議裝備｜</b>天氣若偏冷，建議配戴帽子、袖套等裝備。</p>
+        <h3>補給資訊</h3><p>本活動不設置水站，需自備水壺補水。</p>
+        <h3>寄物說明</h3><p>物品會集中擺放，但不會有專人看管也不負保管責任，貴重物品請隨身保管或找附近置物櫃置放。</p>
+        <h3>天氣公告</h3><p>如遇雨天，活動可能會取消。1/1 晚上 11:00 將於 Email 公告是否照常舉辦。</p>
+        <h3>免責聲明</h3>
+        <p class="legal">1. 本人出於自由意志同意參與恩艾迪有限公司主辦的運動課程。本人已詳細閱覽本活動相關說明及規定，知悉本活動具有一定的風險，本人同意承擔本活動可能發生之所有風險。本活動可能發生的風險包括但不限於活動過程中可能會有推擠、碰撞、翻滾等行為，且該等行為可能會造人身上傷害及財產上損失。</p>
+        <p class="legal">2. 為將本活動可能產生之風險降至最低，本人遵守本活動相關規定及配合工作人員的指示，做好自我管理，避免造成自己或他人人身上傷害或財產上損失，並承諾在本活動期間不會從事不正當行為。如有違反，恩艾迪有限公司及其人員有權禁止本人參與活動，並無庸負擔任何損害賠償責任。</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="signup" style="padding:0 16px 48px">
+    <div class="ticket">
+      <div class="th"><b class="serif">報名表</b><span class="mono" style="font-weight:800;font-size:13px">1/2 美術館</span></div>
+      <div class="logo"><img src="nid-mark.png" alt="NID 標誌"></div>
+      <div class="cut"></div>
+      <form id="form" novalidate>
+        <div style="font-size:13px;color:#BDBDBD">所有欄位皆為必填 <span class="req">*</span></div>
+        <div class="f" data-f="name"><label for="name">姓名 <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
+        <div class="f" data-f="birthday"><label for="birthday">出生年月日 <span class="req">*</span></label><input id="birthday" name="birthday" type="date" autocomplete="bday" required></div>
+        <div class="f" data-f="phone"><label for="phone">電話 <span class="req">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <div class="f" data-f="email"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+
+        <fieldset class="f" data-f="frequency"><legend>你平常參加跑步的頻率是？ <span class="req">*</span></legend>
+          <div class="opts c2">
+            <label class="opt"><input type="radio" name="frequency" value="每週 1 次以下"><span>每週 1 次以下</span></label>
+            <label class="opt"><input type="radio" name="frequency" value="每週 1–2 次"><span>每週 1–2 次</span></label>
+            <label class="opt"><input type="radio" name="frequency" value="每週 3–4 次"><span>每週 3–4 次</span></label>
+            <label class="opt"><input type="radio" name="frequency" value="每週 5 次以上"><span>每週 5 次以上</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f" data-f="group"><legend>參加組別 <span class="req">*</span></legend>
+          <div class="opts c4">
+            <label class="opt grp"><input type="radio" name="group" value="A"><span><small>A 組</small><strong>5:00</strong></span></label>
+            <label class="opt grp"><input type="radio" name="group" value="B"><span><small>B 組</small><strong>5:30</strong></span></label>
+            <label class="opt grp"><input type="radio" name="group" value="C"><span><small>C 組</small><strong>6:00</strong></span></label>
+            <label class="opt grp"><input type="radio" name="group" value="D"><span><small>D 組</small><strong>6:30</strong></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f" data-f="race"><legend>高雄馬你參加哪個距離的比賽？ <span class="req">*</span></legend>
+          <div class="opts c3">
+            <label class="opt"><input type="radio" name="race" value="全馬"><span>全馬</span></label>
+            <label class="opt"><input type="radio" name="race" value="半馬"><span>半馬</span></label>
+            <label class="opt"><input type="radio" name="race" value="沒有報名"><span>沒有報名</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f" data-f="reasons"><legend>這次備戰高雄馬活動，是什麼原因讓你想參加？（可複選） <span class="req">*</span></legend>
+          <div class="opts wrap">
+            <label class="opt"><input type="checkbox" name="reasons" value="想練比賽配速"><span>想練比賽配速</span></label>
+            <label class="opt"><input type="checkbox" name="reasons" value="想找人一起跑"><span>想找人一起跑</span></label>
+            <label class="opt"><input type="checkbox" name="reasons" value="想熟悉賽道"><span>想熟悉賽道</span></label>
+            <label class="opt"><input type="checkbox" name="reasons" value="朋友揪的"><span>朋友揪的</span></label>
+            <label class="opt"><input type="checkbox" name="reasons" value="想認識 NID"><span>想認識 NID</span></label>
+            <label class="opt"><input type="checkbox" name="reasons" value="其他"><span>其他</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f" data-f="interest"><legend>是否會有興趣參加 NID 跑步常態課程？ <span class="req">*</span></legend>
+          <div class="opts c1">
+            <label class="opt"><input type="radio" name="interest" value="有興趣，請通知我"><span>有興趣，請通知我</span></label>
+            <label class="opt"><input type="radio" name="interest" value="想先了解看看"><span>想先了解看看</span></label>
+            <label class="opt"><input type="radio" name="interest" value="我已經是 NID 學員"><span>我已經是 NID 學員</span></label>
+            <label class="opt"><input type="radio" name="interest" value="我曾經是 NID 學員"><span>我曾經是 NID 學員</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f">
+          <label style="font-size:14px;color:#D0D0D0">活動注意事項與免責聲明 <span class="req">*</span></label>
+          <details class="fnotes">
+            <summary>點擊閱讀活動注意事項與免責聲明<span></span></summary>
+            <div class="fnotes-body">
+              <p><b>安全第一｜</b>請注意自行車與其他行人安全，活動不包含保險，請務必自行留意安全並評估自身風險。</p>
+              <p><b>量力而為｜</b>活動過程請依個人體能量力參加，若有不適請立刻告知教練。</p>
+              <p><b>跑前補能量｜</b>請務必吃早餐，不可空腹參加。</p>
+              <p><b>建議裝備｜</b>天氣若偏冷，建議配戴帽子、袖套等裝備。</p>
+              <p><b>補給｜</b>本活動不設置水站，需自備水壺補水。</p>
+              <p><b>寄物｜</b>物品會集中擺放，但不會有專人看管也不負保管責任，貴重物品請隨身保管或找附近置物櫃置放。</p>
+              <p><b>天氣｜</b>如遇雨天，活動可能會取消。1/1 晚上 11:00 將於 Email 公告是否照常舉辦。</p>
+              <p class="legal">1. 本人出於自由意志同意參與恩艾迪有限公司主辦的運動課程。本人已詳細閱覽本活動相關說明及規定，知悉本活動具有一定的風險，本人同意承擔本活動可能發生之所有風險。本活動可能發生的風險包括但不限於活動過程中可能會有推擠、碰撞、翻滾等行為，且該等行為可能會造人身上傷害及財產上損失。</p>
+              <p class="legal">2. 為將本活動可能產生之風險降至最低，本人遵守本活動相關規定及配合工作人員的指示，做好自我管理，避免造成自己或他人人身上傷害或財產上損失，並承諾在本活動期間不會從事不正當行為。如有違反，恩艾迪有限公司及其人員有權禁止本人參與活動，並無庸負擔任何損害賠償責任。</p>
+            </div>
+          </details>
+        </div>
+
+        <fieldset class="f" data-f="agree"><legend>您是否已詳細閱讀並同意以上活動注意事項與免責聲明？ <span class="req">*</span></legend>
+          <label class="agree"><input type="radio" name="agree" value="是"><span>是</span></label>
+        </fieldset>
+
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit" id="submit">送出報名</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="done" aria-live="polite">
+  <div class="ok-hero">
+    <img src="nidrc.png" alt="NIDRC">
+    <h1 class="serif">恭喜您報名完成</h1>
+    <p>若突然有事無法參加，請提前私訊小編</p>
+    <p style="font-size:13px;color:#A8A8A8">確認信已寄到你的 Email，沒看到請檢查垃圾郵件或促銷內容</p>
+  </div>
+  <div class="pad">
+    <div class="ok-group"><small>你的組別</small><div class="mono" id="okGroup"></div></div>
+  </div>
+  <div class="pad">
+    <div class="card linebox">
+      <div class="a">下一步：加入 LINE 群組</div>
+      <div class="b">南部NID跑者戰隊</div>
+      <div class="c">活動相關資料與訊息，都會在群組裡通知</div>
+      <a class="linebtn" href="https://line.me/ti/g2/zfCRB5T6vCWYRgM9YM1b7G6K9kwCZmieOqUJ6Q?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">加入 LINE 群組</a>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="card info" style="padding:6px 20px 12px">
+      <div class="kv"><div class="k">日期</div><div class="v">2027/1/2（星期六）</div></div>
+      <div class="kv"><div class="k">時間</div><div class="v">7:00 AM 起跑（6:45 開始集合）</div></div>
+      <div class="kv"><div class="k">地點</div><div class="v">美術館湖畔廣場<br><a href="https://maps.app.goo.gl/ZWik5vRaYNUDvzFm7" target="_blank" rel="noopener">開啟 Google 地圖</a></div></div>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="card ok-notes">
+      <div style="font-size:17px;font-weight:900">活動注意事項</div>
+      <p><b>安全第一｜</b>請注意自行車與其他行人安全，活動不包含保險，請務必自行留意安全並評估自身風險。</p>
+      <p><b>量力而為｜</b>活動過程請依個人體能量力參加，若有不適請立刻告知教練。</p>
+      <p><b>跑前補給能量｜</b>請務必吃早餐，不可空腹參加。</p>
+      <p><b>裝備｜</b>若天氣寒冷，建議配戴外套、帽子、袖套等裝備。</p>
+      <p><b>補水｜</b>本活動不設置水站，請自備水壺。</p>
+    </div>
+  </div>
+  <div class="pad">
+    <div class="weather"><b>天氣公告</b><p>如遇雨天，活動可能取消。1/1 晚上 11:00 將於 Email 公告是否照常舉辦。</p></div>
+  </div>
+</div>
+
+<footer>NID RUN CLUB 高雄｜主辦：恩艾迪有限公司</footer>
+</div>
+
+<script>
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyizjhPu9VdLhf1WDrTqd7WsLwmoISK15_KQt4zc4-1w-QpkhSSkBK0wkVZR1jTIIp66A/exec';
+  var PACE = {A:'5:00',B:'5:30',C:'6:00',D:'6:30'};
+  var form = document.getElementById('form'), err = document.getElementById('err'), btn = document.getElementById('submit');
+  var LABEL = {name:'姓名',birthday:'出生年月日',phone:'電話',email:'Email',frequency:'跑步頻率',group:'參加組別',race:'高雄馬距離',reasons:'參加原因',interest:'常態課程意願',agree:'同意注意事項與免責聲明'};
+
+  function val(n){
+    var els = form.elements[n];
+    if (!els) return '';
+    if (els.length !== undefined && els.tagName !== 'INPUT') {
+      var out = [];
+      for (var i=0;i<els.length;i++) if (els[i].checked) out.push(els[i].value);
+      return out.join('、');
+    }
+    if (els.type === 'radio' || els.type === 'checkbox') return els.checked ? els.value : '';
+    return (els.value || '').trim();
+  }
+
+  form.addEventListener('change', function(e){
+    var f = e.target.closest('.f'); if (f) f.classList.remove('bad');
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.textContent = '';
+    var data = {}, missing = [];
+    Object.keys(LABEL).forEach(function(k){
+      data[k] = val(k);
+      var box = form.querySelector('[data-f="'+k+'"]');
+      if (!data[k]) { missing.push(LABEL[k]); if (box) box.classList.add('bad'); }
+    });
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      missing.push('Email 格式'); form.querySelector('[data-f="email"]').classList.add('bad');
+    }
+    if (missing.length) {
+      err.textContent = '請完成：' + missing.join('、');
+      var first = form.querySelector('.f.bad'); if (first) first.scrollIntoView({block:'center'});
+      return;
+    }
+    btn.disabled = true; btn.textContent = '送出中…';
+    fetch(ENDPOINT, {method:'POST', body:new URLSearchParams(data)})
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (!res || !res.ok) throw new Error(res && res.error || 'failed');
+        document.getElementById('okGroup').textContent = data.group + ' 組　' + PACE[data.group] + ' /km';
+        document.getElementById('main').style.display = 'none';
+        document.getElementById('done').style.display = 'block';
+        window.scrollTo(0,0);
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = '送出報名';
+        err.textContent = '送出失敗，請確認網路後再試一次。如果一直失敗，請私訊小編。';
+      });
+  });
+})();
+</script>
+</body>
+</html>

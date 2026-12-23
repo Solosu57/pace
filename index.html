@@ -417,6 +417,16 @@ html{scroll-behavior:smooth}
           </div>
         </fieldset>
 
+        <fieldset class="f" data-f="distance"><legend>這次預計跑多少距離？ <span class="req">*</span></legend>
+          <div class="opts c4">
+            <label class="opt"><input type="radio" name="distance" value="10K"><span>10K</span></label>
+            <label class="opt"><input type="radio" name="distance" value="12.5K"><span>12.5K</span></label>
+            <label class="opt"><input type="radio" name="distance" value="15K"><span>15K</span></label>
+            <label class="opt"><input type="radio" name="distance" value="17.5K"><span>17.5K</span></label>
+          </div>
+          <div style="font-size:12px;color:#A8A8A8;margin-top:6px">當天還是可以視狀況提早下車，先選一個預計的就好</div>
+        </fieldset>
+
         <fieldset class="f" data-f="race"><legend>高雄馬你參加哪個距離的比賽？ <span class="req">*</span></legend>
           <div class="opts c3">
             <label class="opt"><input type="radio" name="race" value="全馬"><span>全馬</span></label>
@@ -526,7 +536,7 @@ html{scroll-behavior:smooth}
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyizjhPu9VdLhf1WDrTqd7WsLwmoISK15_KQt4zc4-1w-QpkhSSkBK0wkVZR1jTIIp66A/exec';
   var PACE = {A:'5:00',B:'5:30',C:'6:00',D:'6:30'};
   var form = document.getElementById('form'), err = document.getElementById('err'), btn = document.getElementById('submit');
-  var LABEL = {name:'姓名',birthday:'出生年月日',phone:'電話',email:'Email',frequency:'跑步頻率',group:'參加組別',race:'高雄馬距離',reasons:'參加原因',interest:'常態課程意願',agree:'同意注意事項與免責聲明'};
+  var LABEL = {name:'姓名',birthday:'出生年月日',phone:'電話',email:'Email',frequency:'跑步頻率',group:'參加組別',distance:'預計距離',race:'高雄馬距離',reasons:'參加原因',interest:'常態課程意願',agree:'同意注意事項與免責聲明'};
 
   function val(n){
     var els = form.elements[n];
@@ -566,7 +576,7 @@ html{scroll-behavior:smooth}
       .then(function(r){ return r.json(); })
       .then(function(res){
         if (!res || !res.ok) throw new Error(res && res.error || 'failed');
-        document.getElementById('okGroup').textContent = data.group + ' 組　' + PACE[data.group] + ' /km';
+        document.getElementById('okGroup').textContent = data.group + ' 組　' + PACE[data.group] + ' /km　' + data.distance;
         document.getElementById('main').style.display = 'none';
         document.getElementById('done').style.display = 'block';
         window.scrollTo(0,0);

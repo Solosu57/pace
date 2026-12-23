@@ -599,10 +599,12 @@ html{scroll-behavior:smooth}
         document.getElementById('done').style.display = 'block';
         window.scrollTo(0,0);
       })
-      .catch(function(){
+      .catch(function(e){
         clearTimeout(timer);
         btn.disabled = false; btn.textContent = '送出報名';
-        err.textContent = timedOut
+        err.textContent = (e && e.message === 'busy')
+          ? '目前報名的人比較多，請等 10 秒再按一次送出。'
+          : timedOut
           ? '連線比較慢，報名可能已經送出了。請先到信箱（含垃圾郵件）看有沒有「報名成功」確認信；沒有收到再按一次送出。'
           : '送出失敗，請換用 Safari 或 Chrome 開啟本頁再試一次。如果一直失敗，請私訊小編。';
       });

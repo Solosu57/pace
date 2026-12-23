@@ -395,7 +395,7 @@ html{scroll-behavior:smooth}
       <form id="form" novalidate>
         <div style="font-size:13px;color:#BDBDBD">所有欄位皆為必填 <span class="req">*</span></div>
         <div class="two"><div class="f" data-f="name"><label for="name">姓名 <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
-        <div class="f" data-f="birthday"><label for="birthday">出生年月日 <span class="req">*</span></label><input id="birthday" name="birthday" type="date" autocomplete="bday" required></div></div>
+        <div class="f" data-f="birthday"><label for="birthday">出生年月日 <span class="req">*</span></label><input id="birthday" name="birthday" type="date" autocomplete="bday" min="1920-01-01" required></div></div>
         <div class="two"><div class="f" data-f="phone"><label for="phone">電話 <span class="req">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
         <div class="f" data-f="email"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required></div></div>
 
@@ -565,6 +565,13 @@ html{scroll-behavior:smooth}
     });
     if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
       missing.push('Email 格式'); form.querySelector('[data-f="email"]').classList.add('bad');
+    }
+    if (data.birthday) {
+      var bd = new Date(data.birthday + 'T00:00:00'), now = new Date();
+      var cutoff = new Date(now.getFullYear() - 5, now.getMonth(), now.getDate());
+      if (isNaN(bd) || bd.getFullYear() < 1920 || bd > cutoff) {
+        missing.push('正確的出生年月日'); form.querySelector('[data-f="birthday"]').classList.add('bad');
+      }
     }
     if (missing.length) {
       err.textContent = '請完成：' + missing.join('、');

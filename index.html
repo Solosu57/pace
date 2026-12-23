@@ -533,6 +533,13 @@ html{scroll-behavior:smooth}
 
 <script>
 (function(){
+  try {
+    if (/\bLine\//i.test(navigator.userAgent) && location.search.indexOf('openExternalBrowser') < 0) {
+      location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'openExternalBrowser=1' + location.hash);
+    }
+  } catch (e) {}
+})();
+(function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyizjhPu9VdLhf1WDrTqd7WsLwmoISK15_KQt4zc4-1w-QpkhSSkBK0wkVZR1jTIIp66A/exec';
   var PACE = {A:'5:00',B:'5:30',C:'6:00',D:'6:30'};
   var form = document.getElementById('form'), err = document.getElementById('err'), btn = document.getElementById('submit');
@@ -578,10 +585,14 @@ html{scroll-behavior:smooth}
       var first = form.querySelector('.f.bad'); if (first) first.scrollIntoView({block:'center'});
       return;
     }
-    btn.disabled = true; btn.textContent = '送出中…';
-    fetch(ENDPOINT, {method:'POST', body:new URLSearchParams(data)})
+    btn.disabled = true; btn.textContent = '送出中…'; err.textContent = '';
+    var ctrl = window.AbortController ? new AbortController() : null, timedOut = false;
+    var timer = setTimeout(function(){ timedOut = true; if (ctrl) ctrl.abort(); }, 25000);
+    fetch(ENDPOINT, ctrl ? {method:'POST', body:new URLSearchParams(data), signal:ctrl.signal} : {method:'POST', body:new URLSearchParams(data)})
       .then(function(r){ return r.json(); })
       .then(function(res){
+        clearTimeout(timer);
+        if (timedOut) return;
         if (!res || !res.ok) throw new Error(res && res.error || 'failed');
         document.getElementById('okGroup').textContent = data.group + ' 組　' + PACE[data.group] + ' /km　' + data.distance;
         document.getElementById('main').style.display = 'none';
@@ -589,8 +600,11 @@ html{scroll-behavior:smooth}
         window.scrollTo(0,0);
       })
       .catch(function(){
+        clearTimeout(timer);
         btn.disabled = false; btn.textContent = '送出報名';
-        err.textContent = '送出失敗，請確認網路後再試一次。如果一直失敗，請私訊小編。';
+        err.textContent = timedOut
+          ? '連線比較慢，報名可能已經送出了。請先到信箱（含垃圾郵件）看有沒有「報名成功」確認信；沒有收到再按一次送出。'
+          : '送出失敗，請換用 Safari 或 Chrome 開啟本頁再試一次。如果一直失敗，請私訊小編。';
       });
   });
 })();

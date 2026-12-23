@@ -241,6 +241,19 @@ footer{padding:28px 20px 40px;text-align:center;font-size:12px;color:#6A6A6A}
   #done{max-width:640px;margin:0 auto;padding:80px 0}
   footer{border-top:1px solid #DDD9CF}
 }
+.walkin-banner{background:#FFDC00;color:#141414;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:15px;line-height:1.6}
+.walkin-banner b{display:block;font-size:17px;font-weight:900;margin-bottom:2px}
+#walkinDone{background:#141414;color:#fff;min-height:100vh}
+.wk{max-width:480px;margin:0 auto;padding:56px 24px 48px}
+.wk-ok{width:72px;height:72px;border-radius:50%;background:#FFDC00;color:#141414;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900}
+.wk h2{font-size:30px;line-height:1.35;margin:20px 0 8px;font-weight:900}
+.wk-steps{list-style:none;padding:0;margin:0 0 24px}
+.wk-steps li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #2E2E2E}
+.wk-steps b{flex:none;width:32px;height:32px;border-radius:50%;background:#FFDC00;color:#141414;display:flex;align-items:center;justify-content:center;font-weight:900}
+.wk-steps p{font-size:16px;line-height:1.6;color:#E0E0E0;margin:0}
+.wk-steps span{font-size:14px;color:#A8A8A8}
+.wk-steps em{font-style:normal;color:#FFDC00;font-weight:900;font-size:18px}
+.wk .btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 </style>
@@ -485,6 +498,18 @@ html{scroll-behavior:smooth}
   </div></div>
 </main>
 
+<div id="walkinDone" aria-live="polite" style="display:none">
+  <div class="wk">
+    <div class="wk-ok">✓</div>
+    <h2 class="serif">報名完成！<br>還差一步才算報到</h2>
+    <ol class="wk-steps">
+      <li><b>1</b><p>回到報到頁<br><span>（重新掃現場 QR code，或按下方按鈕）</span></p></li>
+      <li><b>2</b><p>輸入剛剛填的手機號碼<br><em id="wkPhone"></em></p></li>
+      <li><b>3</b><p>按「報到上車」，拿到你的上車票，PDF 也會寄出</p></li>
+    </ol>
+    <a class="btn" id="wkBtn" href="checkin.html">回到報到頁</a>
+  </div>
+</div>
 <div id="done" aria-live="polite">
   <div class="ok-hero">
     <img src="nidrc.png" alt="NIDRC">
@@ -542,6 +567,15 @@ html{scroll-behavior:smooth}
 (function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyizjhPu9VdLhf1WDrTqd7WsLwmoISK15_KQt4zc4-1w-QpkhSSkBK0wkVZR1jTIIp66A/exec';
   var PACE = {A:'5:00',B:'5:30',C:'6:00',D:'6:30'};
+  var WALKIN = /[?&]walkin=1/.test(location.search);
+  if (WALKIN) {
+    var sg = document.getElementById('signup');
+    var bn = document.createElement('div');
+    bn.className = 'walkin-banner';
+    bn.innerHTML = '<b>現場報名</b>填完送出後，請回到報到頁輸入手機號碼完成報到，就能拿到上車票和 PDF';
+    sg.insertBefore(bn, sg.firstChild);
+    setTimeout(function(){ sg.scrollIntoView({block:'start'}); }, 300);
+  }
   var form = document.getElementById('form'), err = document.getElementById('err'), btn = document.getElementById('submit');
   var LABEL = {name:'姓名',birthday:'出生年月日',phone:'電話',email:'Email',frequency:'跑步頻率',group:'參加組別',distance:'預計距離',race:'高雄馬距離',reasons:'參加原因',interest:'常態課程意願',agree:'同意注意事項與免責聲明'};
 
@@ -585,6 +619,7 @@ html{scroll-behavior:smooth}
       var first = form.querySelector('.f.bad'); if (first) first.scrollIntoView({block:'center'});
       return;
     }
+    if (WALKIN) data.source = '現場';
     btn.disabled = true; btn.textContent = '送出中…'; err.textContent = '';
     var ctrl = window.AbortController ? new AbortController() : null, timedOut = false;
     var timer = setTimeout(function(){ timedOut = true; if (ctrl) ctrl.abort(); }, 25000);
@@ -596,7 +631,14 @@ html{scroll-behavior:smooth}
         if (!res || !res.ok) throw new Error(res && res.error || 'failed');
         document.getElementById('okGroup').textContent = data.group + ' 組　' + PACE[data.group] + ' /km　' + data.distance;
         document.getElementById('main').style.display = 'none';
-        document.getElementById('done').style.display = 'block';
+        if (WALKIN) {
+          var w = document.getElementById('walkinDone');
+          document.getElementById('wkPhone').textContent = data.phone;
+          document.getElementById('wkBtn').href = 'checkin.html?phone=' + encodeURIComponent(data.phone);
+          w.style.display = 'block';
+        } else {
+          document.getElementById('done').style.display = 'block';
+        }
         window.scrollTo(0,0);
       })
       .catch(function(e){

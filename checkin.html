@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<title>報到上車｜NID 配速列車</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#FFDC00;--k:#141414;--mut:#9A9A9A}
+html,body{background:var(--k);color:#fff;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;-webkit-text-size-adjust:100%}
+.serif{font-family:'Noto Serif TC','Noto Serif CJK TC',serif}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:96px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0}
+.hd img{height:36px;display:block}
+.hd small{font-size:12px;letter-spacing:.16em;color:#BDBDBD;font-weight:700}
+.pad{padding:24px 22px}
+.k{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--y)}
+h1,h2{font-family:'Noto Serif TC','Noto Serif CJK TC',serif;font-weight:900;line-height:1.3}
+h1{font-size:30px;margin-top:10px}
+.lbl{display:block;font-size:14px;color:#BDBDBD;margin:20px 0 8px}
+input[type=tel],input[type=number]{width:100%;height:56px;border-radius:12px;background:#222;border:1.5px solid #3A3A3A;color:#fff;font-size:20px;padding:0 16px;font-family:inherit;outline:none;-webkit-appearance:none}
+input:focus{border-color:var(--y)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:58px;border-radius:12px;background:var(--y);color:var(--k);font-size:19px;font-weight:900;border:0;margin-top:18px;cursor:pointer;text-decoration:none;font-family:inherit}
+.btn[disabled]{opacity:.6}
+.btn.ghost{background:transparent;border:1.5px solid var(--y);color:var(--y)}
+.note{font-size:15px;color:#CFCFCF;margin-top:12px;white-space:nowrap}
+.err{color:#FF8A80;font-size:15px;line-height:1.6;margin-top:12px;min-height:1em}
+.sep{margin-top:30px;border-top:1px solid #333;padding-top:22px}
+.sep p{font-size:15px;color:#BDBDBD}
+.choices button{display:block;width:100%;height:52px;margin-top:10px;border-radius:12px;background:#222;border:1.5px solid #3A3A3A;color:#fff;font-size:18px;font-weight:700;font-family:inherit}
+/* ticket */
+.ticket{margin:18px 20px 0;background:var(--y);color:var(--k);border-radius:20px;position:relative;overflow:hidden}
+.ticket .tp{padding:20px 22px 18px}
+.ticket .tp small{font-size:12px;font-weight:900;letter-spacing:.18em}
+.ticket .nm{font-family:'Noto Serif TC','Noto Serif CJK TC',serif;font-size:30px;font-weight:900;margin-top:6px;word-break:break-all}
+.ticket .car{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
+.ticket .g{font-family:'Noto Serif TC','Noto Serif CJK TC',serif;font-size:66px;font-weight:900;line-height:1}
+.ticket .p{text-align:right}
+.ticket .p b{display:block;font-family:'Noto Serif TC','Noto Serif CJK TC',serif;font-size:42px;font-weight:900;line-height:1}
+.ticket .p span{font-size:13px;font-weight:700}
+.ticket .cut{height:0;border-top:2.5px dashed rgba(20,20,20,.45);margin:0 18px;position:relative}
+.ticket .cut:before,.ticket .cut:after{content:'';position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--k)}
+.ticket .cut:before{left:-32px}.ticket .cut:after{right:-32px}
+.ticket .bt{padding:14px 22px 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ticket .bt small{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;color:#5A4A00}
+.ticket .bt b{font-size:18px;font-weight:900}
+.stamp{position:absolute;right:18px;top:18px;border:3px solid var(--k);border-radius:10px;padding:3px 10px;font-size:15px;font-weight:900;transform:rotate(8deg)}
+.card{margin:16px 20px 0;background:#1F1F1F;border:1px solid #333;border-radius:16px;padding:16px 18px}
+.card .t{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--y)}
+.card p{font-size:15px;color:#D0D0D0;line-height:1.7;margin-top:6px}
+/* predictor */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg button{height:50px;border-radius:10px;background:#222;border:1.5px solid #3A3A3A;color:#fff;font-size:17px;font-weight:900;font-family:inherit}
+.seg button.on{background:var(--y);color:var(--k);border-color:var(--y)}
+.time{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto;gap:8px;align-items:center}
+.time input{text-align:center;padding:0 6px}
+.time span{font-size:15px;color:#BDBDBD}
+.avg{font-size:15px;color:#CFCFCF;margin-top:10px}.avg b{color:var(--y);font-size:17px}
+.rpe{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.rpe button{height:44px;border-radius:8px;background:#222;border:1.5px solid #3A3A3A;color:#fff;font-size:16px;font-weight:900;font-family:inherit;padding:0}
+.rpe button.on{background:var(--y);color:var(--k);border-color:var(--y)}
+.rpel{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.res{margin-top:20px;background:var(--y);color:var(--k);border-radius:18px;padding:18px 20px}
+.res small{font-size:12px;font-weight:900;letter-spacing:.14em}
+.res .tm{font-family:'Noto Serif TC','Noto Serif CJK TC',serif;font-size:56px;font-weight:900;line-height:1.1;margin-top:4px}
+.res .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;border-top:2px solid rgba(20,20,20,.25);padding-top:10px}
+.res .two span{display:block;font-size:12px;font-weight:700;color:#5A4A00}
+.res .two b{font-family:'Noto Serif TC','Noto Serif CJK TC',serif;font-size:28px;font-weight:900}
+.res p{font-size:15px;font-weight:900;margin-top:8px}
+.calc{margin-top:14px;background:#1E1E1E;border:1px solid #333;border-radius:12px;padding:14px 16px;font-size:13.5px;line-height:1.75;color:#CFCFCF}
+.calc b{color:#fff}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#101010;border-top:1px solid #2A2A2A;padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr}
+.tabs button{background:none;border:0;color:#777;font-size:14px;font-weight:700;padding:12px 0 14px;font-family:inherit}
+.tabs button i{display:block;width:26px;height:26px;margin:0 auto 4px;border-radius:7px;background:#2A2A2A}
+.tabs button.on{color:var(--y)}.tabs button.on i{background:var(--y)}
+.hide{display:none!important}
+.small{font-size:13px;color:var(--mut);text-align:center;margin-top:24px;line-height:1.6}
+.small a{color:#BDBDBD}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><img src="nid-runclub.png" alt="NID RUN CLUB"><small id="hdTag">CHECK-IN</small></div>
+
+  <!-- 報到 -->
+  <section id="vCheck" class="pad hide" style="padding-top:36px">
+    <div class="k">1/2 配速列車・報到</div>
+    <h1>早安！<br>輸入報名時的手機號碼</h1>
+    <form id="fCheck" novalidate>
+      <label class="lbl" for="phone">手機號碼</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678">
+      <button class="btn" id="bCheck" type="submit">報到上車</button>
+    </form>
+    <p class="note">報到後，PDF 會馬上寄到你的 Email</p>
+    <div class="err" id="eCheck"></div>
+    <div class="choices hide" id="choices"><p style="font-size:15px;color:#BDBDBD;margin-top:8px">這個號碼有多筆報名，請選擇你的名字：</p></div>
+    <div class="sep"><p>沒有在網路上報名？沒關係</p><a class="btn ghost" href="index.html?walkin=1">我要現場報名 →</a></div>
+  </section>
+
+  <!-- 上車票 -->
+  <section id="vTicket" class="hide">
+    <div class="ticket">
+      <div class="stamp">已報到</div>
+      <div class="tp"><small>NID PACE TRAIN</small><div class="nm" id="tName"></div>
+        <div class="car"><div class="g" id="tGroup"></div><div class="p"><b id="tPace"></b><span>/km 配速列車</span></div></div></div>
+      <div class="cut"></div>
+      <div class="bt"><div><small>乘客</small><b id="tNo"></b></div><div><small>預計下車</small><b id="tDist"></b></div><div><small>發車</small><b>7:00</b></div></div>
+    </div>
+    <div class="card"><div class="t">今天的路線</div><p>美術館一圈 2.5K，跟著你這班的教練。<br>10K、12.5K、15K、17.5K 都可以下車</p></div>
+    <div class="card"><div class="t">不小心關掉也沒關係</div><p>重新掃現場 QR code，或點報到信裡的「打開我的車票」，車票都會回來，不用重新報到</p></div>
+    <div class="card"><div class="t">跑完回到這頁</div><p>點下方「完賽預估」，算出你的高雄馬成績</p></div>
+    <p class="small">不是你的車票？<a href="#" id="lnkReset">重新報到</a></p>
+  </section>
+
+  <!-- 完賽預估 -->
+  <section id="vPredict" class="pad hide" style="padding-top:18px">
+    <div class="k">高雄馬完賽預估</div>
+    <label class="lbl">今天跑了多遠</label>
+    <div class="seg" id="segDist"><button type="button" data-v="10">10K</button><button type="button" data-v="12.5">12.5K</button><button type="button" data-v="15">15K</button><button type="button" data-v="17.5">17.5K</button></div>
+    <label class="lbl">實際花的時間</label>
+    <div class="time"><input id="hh" type="number" inputmode="numeric" min="0" max="3" placeholder="1"><span>時</span><input id="mm" type="number" inputmode="numeric" min="0" max="59" placeholder="23"><span>分</span><input id="ss" type="number" inputmode="numeric" min="0" max="59" placeholder="00"><span>秒</span></div>
+    <div class="avg" id="avg">平均配速 <b>—</b>（自動計算）</div>
+    <label class="lbl">跑完的感覺（1 很輕鬆 – 10 盡全力）</label>
+    <div class="rpe" id="rpe"></div>
+    <div class="rpel"><span>很輕鬆</span><span>盡全力</span></div>
+    <div class="err" id="ePred"></div>
+    <div class="res hide" id="res"></div>
+    <div class="calc"><b>預估怎麼算的？</b><br>① 用跑步界常用的 Riegel 公式：預估時間 ＝ 今天時間 ×（比賽距離 ÷ 今天距離）<sup>1.06</sup>（Riegel, 1981）<br>② 再依你的自覺分數微調：分數越低代表還有餘力，預估會快一些（教練經驗值，最多 5%）<br>③ 這是參考值，實際成績還會受天氣、睡眠、補給影響</div>
+  </section>
+</div>
+
+<nav class="tabs hide" id="tabs"><div class="in"><button type="button" data-tab="ticket" class="on"><i></i>上車票</button><button type="button" data-tab="predict"><i></i>完賽預估</button></div></nav>
+
+<script>
+(function(){
+  try {
+    if (/\bLine\//i.test(navigator.userAgent) && location.search.indexOf('openExternalBrowser') < 0) {
+      location.replace(location.pathname + (location.search ? location.search + '&' : '?') + 'openExternalBrowser=1' + location.hash);
+    }
+  } catch (e) {}
+})();
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyizjhPu9VdLhf1WDrTqd7WsLwmoISK15_KQt4zc4-1w-QpkhSSkBK0wkVZR1jTIIp66A/exec';
+  var KEY = 'nidPace0102Ticket';
+  var $ = function(id){ return document.getElementById(id); };
+  var ticket = null, dist = null, rpe = null;
+
+  function store(t){ try { localStorage.setItem(KEY, JSON.stringify(t)); } catch(e){} }
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } }
+  function q(name){ var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search); return m ? decodeURIComponent(m[1].replace(/\+/g,' ')) : ''; }
+
+  function post(params, cb){
+    var ctrl = window.AbortController ? new AbortController() : null, timedOut = false;
+    var timer = setTimeout(function(){ timedOut = true; if (ctrl) ctrl.abort(); }, 25000);
+    var opt = {method:'POST', body:new URLSearchParams(params)}; if (ctrl) opt.signal = ctrl.signal;
+    fetch(ENDPOINT, opt).then(function(r){ return r.json(); })
+      .then(function(res){ clearTimeout(timer); cb(null, res); })
+      .catch(function(){ clearTimeout(timer); cb(timedOut ? 'timeout' : 'network'); });
+  }
+
+  function show(view){
+    ['vCheck','vTicket','vPredict'].forEach(function(v){ $(v).classList.toggle('hide', v !== view); });
+    $('tabs').classList.toggle('hide', view === 'vCheck');
+    $('hdTag').textContent = view === 'vCheck' ? 'CHECK-IN' : view === 'vTicket' ? 'BOARDING PASS' : 'RACE PREDICTOR';
+    [].forEach.call(document.querySelectorAll('.tabs button'), function(b){ b.classList.toggle('on', (b.dataset.tab === 'ticket') === (view === 'vTicket')); });
+    window.scrollTo(0,0);
+  }
+
+  function renderTicket(t){
+    ticket = t; store(t);
+    $('tName').textContent = t.name;
+    $('tGroup').textContent = t.group;
+    $('tPace').textContent = t.pace;
+    $('tNo').textContent = '第 ' + t.passenger + ' 位';
+    $('tDist').textContent = t.distance || '—';
+    var d = parseFloat(t.distance); if ([10,12.5,15,17.5].indexOf(d) >= 0) pickDist(d);
+    show('vTicket');
+  }
+
+  // ---- 報到 ----
+  function doCheckin(phone, pick){
+    var e = $('eCheck'), b = $('bCheck');
+    e.textContent = ''; b.disabled = true; b.textContent = '報到中…';
+    var params = {action:'checkin', phone:phone}; if (pick) params.pick = pick;
+    post(params, function(err, res){
+      b.disabled = false; b.textContent = '報到上車';
+      if (err === 'timeout') { e.textContent = '連線比較慢，請再按一次「報到上車」。已經報到過的話不會重複寄信。'; return; }
+      if (err) { e.textContent = '連線失敗，請確認網路後再試一次，或請現場教練協助。'; return; }
+      if (res && res.choose) {
+        var c = $('choices'); c.classList.remove('hide');
+        [].slice.call(c.querySelectorAll('button')).forEach(function(x){ x.remove(); });
+        res.choose.forEach(function(n){ var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = n; bt.onclick = function(){ doCheckin(phone, n); }; c.appendChild(bt); });
+        return;
+      }
+      if (!res || !res.ok) {
+        if (res && res.error === 'not found') e.textContent = '找不到這個手機號碼的報名資料。請確認號碼，或點下方「我要現場報名」。';
+        else if (res && res.error === 'busy') e.textContent = '現在報到的人比較多，請等 10 秒再按一次。';
+        else if (res && res.error === 'bad phone') e.textContent = '請輸入完整的手機號碼。';
+        else e.textContent = '報到失敗，請再試一次，或請現場教練協助。';
+        return;
+      }
+      renderTicket(res.ticket);
+    });
+  }
+  $('fCheck').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var ph = $('phone').value.replace(/\D/g,'');
+    if (ph.length < 9) { $('eCheck').textContent = '請輸入完整的手機號碼。'; return; }
+    doCheckin(ph);
+  });
+  $('lnkReset').addEventListener('click', function(ev){
+    ev.preventDefault();
+    try { localStorage.removeItem(KEY); } catch(e){}
+    ticket = null; $('phone').value = ''; show('vCheck');
+  });
+
+  // ---- 分頁 ----
+  [].forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.addEventListener('click', function(){ show(b.dataset.tab === 'ticket' ? 'vTicket' : 'vPredict'); });
+  });
+
+  // ---- 完賽預估 ----
+  function pickDist(d){
+    dist = d;
+    [].forEach.call(document.querySelectorAll('#segDist button'), function(b){ b.classList.toggle('on', parseFloat(b.dataset.v) === d); });
+    calc();
+  }
+  [].forEach.call(document.querySelectorAll('#segDist button'), function(b){ b.addEventListener('click', function(){ pickDist(parseFloat(b.dataset.v)); }); });
+  for (var i = 1; i <= 10; i++) (function(n){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', function(){ rpe = n; [].forEach.call(document.querySelectorAll('#rpe button'), function(x){ x.classList.toggle('on', +x.textContent === n); }); calc(); });
+    $('rpe').appendChild(b);
+  })(i);
+  ['hh','mm','ss'].forEach(function(id){ $(id).addEventListener('input', calc); });
+
+  function fmt(sec, withH){
+    sec = Math.round(sec); var h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60;
+    return (withH || h ? h + ':' + (m<10?'0':'') + m : m) + ':' + (s<10?'0':'') + s;
+  }
+  var FACTOR = {10:1, 9:.99, 8:.98, 7:.97, 6:.96, 5:.95, 4:.95, 3:.95, 2:.95, 1:.95};
+  function calc(){
+    var e = $('ePred'), res = $('res'); e.textContent = '';
+    var h = parseInt($('hh').value || '0', 10), m = parseInt($('mm').value || '0', 10), s = parseInt($('ss').value || '0', 10);
+    var t = h*3600 + m*60 + s;
+    if (!dist || !t) { $('avg').innerHTML = '平均配速 <b>—</b>（自動計算）'; res.classList.add('hide'); return; }
+    if (m > 59 || s > 59 || h > 4) { e.textContent = '時間格式好像不對，請再確認一下。'; res.classList.add('hide'); return; }
+    var pace = t / dist;
+    if (pace < 150 || pace > 720) { e.textContent = '平均配速 ' + fmt(pace) + ' /km 看起來不太對，請確認距離和時間。'; res.classList.add('hide'); return; }
+    $('avg').innerHTML = '平均配速 <b>' + fmt(pace) + ' /km</b>（自動計算）';
+    if (!rpe) { res.classList.add('hide'); return; }
+    var f = FACTOR[rpe];
+    var full = t * Math.pow(42.195 / dist, 1.06) * f, half = t * Math.pow(21.0975 / dist, 1.06) * f;
+    var race = (ticket && ticket.race) || '';
+    var html;
+    if (race === '全馬') html = '<small>你的高雄馬（全馬）預估</small><div class="tm">' + fmt(full, true) + '</div>';
+    else if (race === '半馬') html = '<small>你的高雄馬（半馬）預估</small><div class="tm">' + fmt(half, true) + '</div>';
+    else html = '<small>高雄馬完賽預估</small><div class="two"><div><span>全馬</span><b>' + fmt(full, true) + '</b></div><div><span>半馬</span><b>' + fmt(half, true) + '</b></div></div>';
+    html += '<p>照今天的節奏穩穩跑，你可以的，加油！</p>';
+    res.innerHTML = html; res.classList.remove('hide');
+  }
+
+  // ---- 開啟時決定畫面 ----
+  var tk = q('t'), pre = q('phone');
+  if (tk) {
+    show('vCheck'); $('eCheck').textContent = '正在打開你的車票…';
+    post({action:'ticket', t:tk}, function(err, res){
+      if (!err && res && res.ok) { $('eCheck').textContent = ''; renderTicket(res.ticket); }
+      else { $('eCheck').textContent = (err ? '連線失敗，' : '找不到這張車票，') + '請輸入手機號碼重新打開車票。'; }
+    });
+  } else if (load()) {
+    renderTicket(load());
+  } else {
+    show('vCheck');
+    if (pre) $('phone').value = pre;
+  }
+})();
+</script>
+</body>
+</html>
